@@ -590,7 +590,7 @@ textarea{resize:vertical;min-height:76px;}
     <div class="kc" onclick="showPg('contratos',null)" style="cursor:pointer"><div class="kic" style="background:var(--yel-l)">📝</div><div class="klbl">Contrato MO (Darci)</div><div class="kval" style="color:var(--yel)" id="kpi-cont-pago">R$ 0</div><div class="ksub" id="kpi-cont-falta">Falta pagar: R$ 132.000</div></div>
     <div class="kc"><div class="kic" style="background:var(--acc-l)">📊</div><div class="klbl">% Físico Exec.</div><div class="kval" style="color:var(--acc)" id="kpi-fisico">0%</div><div style="margin-top:7px"><div class="pb h6"><div class="pf pfb" id="bar-fisico" style="width:0%"></div></div></div></div>
     <div class="kc"><div class="kic" style="background:var(--grn-l)">📉</div><div class="klbl">% Financeiro (pago)</div><div class="kval" style="color:var(--grn)" id="kpi-fin">0%</div><div style="margin-top:7px"><div class="pb h6"><div class="pf pfg" id="bar-fin" style="width:0%"></div></div></div><div class="ksub" id="kpi-fin-sub">Sobre o desembolsado</div></div>
-    <div class="kc"><div class="kic" style="background:var(--yel-l)">📐</div><div class="klbl">Custo/m² Total</div><div class="kval" style="color:var(--yel)">R$ 2.909</div><div class="ksub">110m² computável</div></div>
+    <div class="kc"><div class="kic" style="background:var(--yel-l)">📐</div><div class="klbl">Custo/m² Total</div><div class="kval" style="color:var(--yel)" id="k-m2-proj">—</div><div class="ksub" id="k-m2-proj-sub">110 m²</div></div>
     <div class="kc" onclick="showPg('tranches',null)" style="cursor:pointer"><div class="kic" style="background:var(--pur-l)">🏦</div><div class="klbl">CashMe — Tranches</div><div class="kval" style="color:var(--pur)" id="kpi-cashme-total">R$ 380K</div><div class="ksub" id="kpi-cashme-sub">R$ 35K disponível p/ liberar</div></div>
     <div class="kc"><div class="kic" style="background:var(--red-l)">⏱️</div><div class="klbl">Prazo Total</div><div class="kval" style="color:var(--red)" id="kpi-prazo">—</div><div class="ksub" id="kpi-prazo-sub">—</div></div>
     <div class="kc"><div class="kic" style="background:var(--grn-l)">🏠</div><div class="klbl">Área Total</div><div class="kval" style="color:var(--grn)">110m²</div><div class="ksub">Área computável</div></div>
@@ -876,11 +876,11 @@ textarea{resize:vertical;min-height:76px;}
     <div class="kc"><div class="kic" style="background:var(--acc-l)">🏷️</div><div class="klbl">Custo Total</div><div class="kval" style="color:var(--acc)" id="r-custo">R$ 544K</div></div>
     <div class="kc"><div class="kic" style="background:var(--grn-l)">💹</div><div class="klbl">Lucro Bruto Prev.</div><div class="kval" style="color:var(--grn)" id="r-lucro">R$ 207K</div></div>
     <div class="kc"><div class="kic" style="background:var(--yel-l)">📊</div><div class="klbl">ROI Estimado</div><div class="kval" style="color:var(--yel)" id="r-roi">38,2%</div></div>
-    <div class="kc"><div class="kic" style="background:var(--pur-l)">📐</div><div class="klbl">Custo/m²</div><div class="kval" style="color:var(--pur)">R$ 1.860</div></div>
+    <div class="kc"><div class="kic" style="background:var(--pur-l)">📐</div><div class="klbl">Custo/m²</div><div class="kval" style="color:var(--pur)" id="r-m2">—</div><div class="ksub" id="r-m2-sub"></div></div>
     <div class="kc" title="CPI = Valor Agregado ÷ Custo Real. Acima de 1,00 = gastando menos que o previsto para o que já foi executado. Abaixo de 1,00 = gastando mais que o previsto."><div class="kic" style="background:var(--acc-l)">🎯</div><div class="klbl">CPI <span style="font-size:9px;color:var(--text4)">(custo)</span></div><div class="kval" style="color:var(--acc)" id="r-cpi">1,00</div><div class="ksub" id="r-cpi-sub">— sem dados ainda</div></div>
     <div class="kc" title="SPI = Valor Agregado ÷ Valor Planejado até hoje. Acima de 1,00 = obra adiantada. Abaixo de 1,00 = obra atrasada em relação ao cronograma."><div class="kic" style="background:var(--grn-l)">⏱️</div><div class="klbl">SPI <span style="font-size:9px;color:var(--text4)">(prazo)</span></div><div class="kval" style="color:var(--grn)" id="r-spi">1,00</div><div class="ksub" id="r-spi-sub">— sem dados ainda</div></div>
     <div class="kc"><div class="kic" style="background:var(--yel-l)">💰</div><div class="klbl">Capital CashMe</div><div class="kval" style="color:var(--yel)">R$ 380K</div></div>
-    <div class="kc"><div class="kic" style="background:var(--red-l)">📉</div><div class="klbl">Consumido</div><div class="kval" style="color:var(--red)" id="r-cons">R$ 0</div></div>
+    <div class="kc"><div class="kic" style="background:var(--red-l)">📉</div><div class="klbl">Consumido</div><div class="kval" style="color:var(--red)" id="r-cons">—</div><div class="ksub" id="r-cons-sub"></div></div>
   </div>
 
   <div class="card mb" style="border-color:var(--acc-b)">
@@ -2400,6 +2400,75 @@ const ORCADO_CONTRATO = 320000;
 function pctFinanceiroContrato(){ return Math.min(100,(totalDesembolsadoRealObra()/ORCADO_CONTRATO)*100); }
 const ORCADO_TOTAL_OBRA = 264703.89; // orçado total da obra (soma de ET) — revisado em 15/11/2026 conforme os orçamentos fechados
 const CONTRATO_DARCI = 132000;    // valor total do contrato de mão de obra
+const AREA_CONSTRUIDA = 110;      // m² computáveis — base do custo por metro quadrado
+
+// Mão de obra efetivamente paga ao Darci (vem do quadro de Pagamentos).
+function maoDeObraPaga(){
+  return (S.pagamentos||[]).reduce((t,p)=>t+valorBR(p.valPago),0);
+}
+// O que a OBRA já custou de verdade: material lançado + mão de obra paga.
+function gastoRealObra(){
+  return totalDespesasGeral() + maoDeObraPaga();
+}
+// Custo por m² REAL — sobe sozinho a cada despesa ou pagamento lançado.
+function custoPorM2Real(){
+  return AREA_CONSTRUIDA>0 ? gastoRealObra()/AREA_CONSTRUIDA : 0;
+}
+// Custo por m² PROJETADO — o que a obra deve custar no fim (orçamento + contrato).
+function custoPorM2Projetado(){
+  return AREA_CONSTRUIDA>0 ? (ORCADO_TOTAL_OBRA+CONTRATO_DARCI)/AREA_CONSTRUIDA : 0;
+}
+
+// Tudo que já saiu do caixa MAIS tudo que já está comprometido.
+// Devolve as parcelas separadas para o cartão poder mostrar a composição.
+function capitalConsumido(){
+  const PENDENTES=['Solicitado','Cotado','Em Análise'];
+  const vi=(S.viabilidade&&S.viabilidade.construcao)||[];
+  const terreno  = (vi.find(i=>/terreno/i.test(i.item||''))||{}).val||0;
+  const material = totalDespesasGeral();
+  const moPaga   = maoDeObraPaga();
+  const moFalta  = Math.max(0, CONTRATO_DARCI - moPaga);
+  const contas   = (S.contas||[]).reduce((t,c)=>t+(c.val||0),0);
+  const cotado   = (S.compras||[]).filter(c=>PENDENTES.includes(c.status))
+                                  .reduce((t,c)=>t+(c.val||0),0);
+  return {terreno, material, moPaga, moFalta, contas, cotado,
+          total: terreno+material+moPaga+moFalta+contas+cotado};
+}
+
+// Escreve os cartões de Custo/m² e Consumido onde eles existirem.
+function atualizarKpisCusto(){
+  const esc=v=>String(v).replace(/"/g,'&quot;');
+  const real=custoPorM2Real(), proj=custoPorM2Projetado(), c=capitalConsumido();
+
+  const d1=document.getElementById('k-m2-proj');
+  if(d1){ d1.textContent=fmt(proj);
+    const sub=document.getElementById('k-m2-proj-sub');
+    if(sub) sub.textContent=`projetado · ${AREA_CONSTRUIDA} m²`;
+    const cx=d1.closest('.kc');
+    if(cx) cx.title=`Obra projetada ${fmt(ORCADO_TOTAL_OBRA+CONTRATO_DARCI)} ÷ ${AREA_CONSTRUIDA} m²`;
+  }
+  const d2=document.getElementById('r-m2');
+  if(d2){ d2.textContent=fmt(real);
+    const sub=document.getElementById('r-m2-sub');
+    if(sub) sub.textContent=`gasto até hoje · ${AREA_CONSTRUIDA} m²`;
+    const cx=d2.closest('.kc');
+    if(cx) cx.title=`Material ${fmt(totalDespesasGeral())} + mão de obra ${fmt(maoDeObraPaga())} = ${fmt(gastoRealObra())} ÷ ${AREA_CONSTRUIDA} m²`;
+  }
+  const d3=document.getElementById('r-cons');
+  if(d3){ d3.textContent=fmt(c.total);
+    const sub=document.getElementById('r-cons-sub');
+    if(sub) sub.textContent='gasto + comprometido';
+    const cx=d3.closest('.kc');
+    if(cx) cx.title=esc(
+      `Terreno ${fmt(c.terreno)}\n`+
+      `Material lançado ${fmt(c.material)}\n`+
+      `Mão de obra paga ${fmt(c.moPaga)}\n`+
+      `Mão de obra a pagar ${fmt(c.moFalta)}\n`+
+      `Contas do projeto ${fmt(c.contas)}\n`+
+      `Compras em cotação ${fmt(c.cotado)}\n`+
+      `─────\nTotal ${fmt(c.total)}`);
+  }
+}
 
 function totalDespesasObra(){
   // Despesas categorizadas como "Obra" (material + mão de obra direta)
@@ -4388,6 +4457,7 @@ function updVib(){
   f('vib-mrg-dash',cv.mrg.toFixed(1)+'%');
   f('kpi-total-inv',fmt(cv.total));
   f('r-custo',fmt(cv.total)); f('r-lucro',fmt(cv.lucro)); f('r-roi',cv.roi.toFixed(1)+'%');
+  atualizarKpisCusto();
   // A aba Investidores agora calcula o capital direto da Viabilidade (getCapitalInvestidoReal),
   // então só precisamos atualizá-la quando algo aqui mudar — sem mais sincronizar inv.val manualmente.
   if(document.getElementById('inv-cards-wrap')) renderInv();
@@ -6309,7 +6379,7 @@ function g(id){const el=document.getElementById(id);return el?el.value:'';}
 function updateKPIs(){
   const totalDep=S.despesas.reduce((s,d)=>s+d.val,0);
   if(document.getElementById('fin-real-total'))document.getElementById('fin-real-total').textContent=fmt(totalDep);
-  if(document.getElementById('r-cons'))document.getElementById('r-cons').textContent=fmt(totalDep);
+  atualizarKpisCusto();
   renderDep();
   updateDashboardKPIs();
 }
