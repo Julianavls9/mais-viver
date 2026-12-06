@@ -883,6 +883,14 @@ textarea{resize:vertical;min-height:76px;}
     <div class="kc"><div class="kic" style="background:var(--red-l)">📉</div><div class="klbl">Consumido</div><div class="kval" style="color:var(--red)" id="r-cons">—</div><div class="ksub" id="r-cons-sub"></div></div>
   </div>
 
+  <div class="al als mb" id="r-cons-expl" style="align-items:flex-start">
+    <span class="alic">📉</span>
+    <div>
+      <div class="alt">Como o <strong>Consumido</strong> é calculado</div>
+      <div class="ald2" id="r-cons-detalhe">—</div>
+    </div>
+  </div>
+
   <div class="card mb" style="border-color:var(--acc-b)">
     <div class="sh"><div><div class="stit">💸 Quadro Geral de Gastos</div><div class="ssub">Todos os valores já desembolsados no projeto, por categoria</div></div></div>
     <div class="tw"><table><thead><tr><th>Categoria</th><th>Origem do Dado</th><th>Valor Gasto</th><th>% do Total Gasto</th></tr></thead><tbody id="tb-gastos-geral"></tbody></table></div>
@@ -2406,11 +2414,12 @@ const AREA_CONSTRUIDA = 110;      // m² computáveis — base do custo por metr
 function maoDeObraPaga(){
   return (S.pagamentos||[]).reduce((t,p)=>t+valorBR(p.valPago),0);
 }
-// O que a OBRA já custou de verdade: material lançado + mão de obra paga.
+// O que a OBRA custa hoje: material já lançado + o contrato INTEIRO do Darci
+// (os R$ 132.000 são compromisso firmado, não só a parte já paga).
 function gastoRealObra(){
-  return totalDespesasGeral() + maoDeObraPaga();
+  return totalDespesasGeral() + CONTRATO_DARCI;
 }
-// Custo por m² REAL — sobe sozinho a cada despesa ou pagamento lançado.
+// Custo por m² REAL — sobe sozinho a cada despesa lançada.
 function custoPorM2Real(){
   return AREA_CONSTRUIDA>0 ? gastoRealObra()/AREA_CONSTRUIDA : 0;
 }
@@ -2450,9 +2459,21 @@ function atualizarKpisCusto(){
   const d2=document.getElementById('r-m2');
   if(d2){ d2.textContent=fmt(real);
     const sub=document.getElementById('r-m2-sub');
-    if(sub) sub.textContent=`gasto até hoje · ${AREA_CONSTRUIDA} m²`;
+    if(sub) sub.textContent=`material + mão de obra · ${AREA_CONSTRUIDA} m²`;
     const cx=d2.closest('.kc');
-    if(cx) cx.title=`Material ${fmt(totalDespesasGeral())} + mão de obra ${fmt(maoDeObraPaga())} = ${fmt(gastoRealObra())} ÷ ${AREA_CONSTRUIDA} m²`;
+    if(cx) cx.title=`Material ${fmt(totalDespesasGeral())} + mão de obra ${fmt(CONTRATO_DARCI)} = ${fmt(gastoRealObra())} ÷ ${AREA_CONSTRUIDA} m²`;
+  }
+  const det=document.getElementById('r-cons-detalhe');
+  if(det){
+    det.innerHTML =
+      'É tudo que o empreendimento já consumiu — o que saiu do caixa <strong>mais</strong> o que já está '
+      + 'comprometido por contrato ou cotação fechada. Soma: '
+      + `<strong>terreno ${fmt(c.terreno)}</strong> + `
+      + `<strong>material lançado ${fmt(c.material)}</strong> + `
+      + `<strong>mão de obra ${fmt(c.moPaga+c.moFalta)}</strong> (${fmt(c.moPaga)} pagos ao Darci e ${fmt(c.moFalta)} a pagar do contrato) + `
+      + `<strong>contas do projeto ${fmt(c.contas)}</strong> (INSS, juros de obra, água, luz, condomínio) + `
+      + `<strong>compras em cotação ${fmt(c.cotado)}</strong> = <strong>${fmt(c.total)}</strong>. `
+      + 'O número sobe sozinho a cada despesa, pagamento ou cotação que você lançar.';
   }
   const d3=document.getElementById('r-cons');
   if(d3){ d3.textContent=fmt(c.total);
