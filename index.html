@@ -17,10 +17,10 @@
   #mv-login{position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;
     align-items:center;justify-content:center;padding:20px;
     font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
-  #mv-login .cx{background:#fff;border-radius:16px;padding:32px 28px;width:100%;max-width:380px;
+  #mv-login .mvx-cx{background:#fff;border-radius:16px;padding:32px 28px;width:100%;max-width:380px;
     box-shadow:0 20px 60px rgba(0,0,0,.4);}
   #mv-login h1{font-size:19px;font-weight:800;color:#0f172a;margin:0 0 4px;letter-spacing:-.3px;}
-  #mv-login .sb{font-size:12.5px;color:#64748b;margin-bottom:22px;}
+  #mv-login .mvx-sb{font-size:12.5px;color:#64748b;margin-bottom:22px;}
   #mv-login label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;
     letter-spacing:.6px;color:#64748b;margin:0 0 5px;}
   #mv-login input{width:100%;padding:11px 13px;border:1.5px solid #e2e8f0;border-radius:9px;
@@ -29,11 +29,11 @@
   #mv-login button{width:100%;padding:12px;border:none;border-radius:9px;background:#2563eb;
     color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;}
   #mv-login button:disabled{opacity:.55;cursor:default;}
-  #mv-login .lk{display:block;width:100%;background:none;color:#64748b;font-weight:600;
+  #mv-login .mvx-lk{display:block;width:100%;background:none;color:#64748b;font-weight:600;
     font-size:12px;margin-top:10px;padding:6px;}
-  #mv-login .msg{font-size:12.5px;line-height:1.45;border-radius:8px;padding:9px 11px;margin-bottom:14px;display:none;}
-  #mv-login .msg.err{display:block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;}
-  #mv-login .msg.ok{display:block;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;}
+  #mv-login .mvx-msg{font-size:12.5px;line-height:1.45;border-radius:8px;padding:9px 11px;margin-bottom:14px;display:none;}
+  #mv-login .mvx-msg.mvx-err{display:block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;}
+  #mv-login .mvx-msg.mvx-ok{display:block;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;}
   #mv-leitura{position:fixed;top:0;left:0;right:0;z-index:9998;background:#b45309;color:#fff;
     text-align:center;padding:6px 12px;font-size:12.5px;font-weight:700;display:none;
     font-family:'Plus Jakarta Sans',sans-serif;}
@@ -45,17 +45,17 @@
 </style>
 
 <div id="mv-login">
-  <div class="cx">
+  <div class="mvx-cx">
     <h1>Mais Viver</h1>
-    <div class="sb">Gestão de obra · Cajamar-SP</div>
-    <div class="msg" id="mv-msg"></div>
+    <div class="mvx-sb">Gestão de obra · Cajamar-SP</div>
+    <div class="mvx-msg" id="mv-msg"></div>
     <form id="mv-form" autocomplete="on">
       <label for="mv-email">E-mail</label>
       <input type="email" id="mv-email" required autocomplete="username">
       <label for="mv-senha">Senha</label>
       <input type="password" id="mv-senha" required autocomplete="current-password">
       <button type="submit" id="mv-btn">Entrar</button>
-      <button type="button" class="lk" id="mv-reset">Esqueci minha senha</button>
+      <button type="button" class="mvx-lk" id="mv-reset">Esqueci minha senha</button>
     </form>
   </div>
 </div>
@@ -83,7 +83,7 @@ const MV = (function(){
     const m = el('mv-msg');
     if(!m) return;
     m.textContent = txt;
-    m.className = 'msg ' + (tipo || 'err');
+    m.className = 'mvx-msg mvx-' + (tipo || 'err');
   };
 
   function configurado(){
