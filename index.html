@@ -579,7 +579,7 @@ textarea{resize:vertical;min-height:76px;}
   <div id="aviso-recuperacao"></div>
   <div class="al ali" id="dash-countdown-alert">
     <span class="alic">🚀</span>
-    <div><div class="alt" id="dash-countdown-title">Obra inicia em 28 dias — 01/07/2026</div><div class="ald2">1ª Tranche CashMe de R$ 35.000 liberada no registro · Construtor: Darci · 15 quinzenas · VGV estimado: R$ 820.000</div></div>
+    <div><div class="alt" id="dash-countdown-title">Obra inicia em 28 dias — 01/07/2026</div><div class="ald2">1ª Tranche CashMe de R$ 35.000 liberada no registro · Construtor: Darci · <span class="qtd-quinzenas">15</span> quinzenas · VGV estimado: R$ 820.000</div></div>
     <button class="btn bg bsm" style="flex-shrink:0" onclick="showPg('viabilidade',null)">Ver viabilidade</button>
   </div>
   <div class="kg">
@@ -597,7 +597,7 @@ textarea{resize:vertical;min-height:76px;}
     <div class="kc"><div class="kic" style="background:var(--acc-l)">📌</div><div class="klbl">Medições Feitas</div><div class="kval" style="color:var(--acc)" id="kpi-med">0</div><div class="ksub" id="med-previstas">de 15 previstas</div></div>
   </div>
   <div class="g21">
-    <div class="card"><div class="sh"><div><div class="stit">Curva S — Físico-Financeiro</div><div class="ssub">Previsto vs Realizado · 15 quinzenas</div></div><div class="sact"><span class="bdg bbl">Previsto</span><span class="bdg byl">Físico</span><span class="bdg brd">Financeiro</span></div></div><canvas id="c-cs" height="200"></canvas></div>
+    <div class="card"><div class="sh"><div><div class="stit">Curva S — Físico-Financeiro</div><div class="ssub">Previsto vs Realizado · <span class="qtd-quinzenas">15</span> quinzenas</div></div><div class="sact"><span class="bdg bbl">Previsto</span><span class="bdg byl">Físico</span><span class="bdg brd">Financeiro</span></div></div><canvas id="c-cs" height="200"></canvas></div>
     <div class="card"><div class="sh"><div class="stit">Tranches CashMe</div></div><canvas id="c-tr-d" height="180"></canvas></div>
   </div>
   <div class="g2">
@@ -2883,6 +2883,8 @@ function renderAvisoMedAuto(){
   if(btn) btn.style.display = (S.medicaoAuto===false) ? '' : 'none';
   document.querySelectorAll('#med-previstas, .med-previstas')
     .forEach(el=>{ el.textContent='de '+QD.length+' previstas'; });
+  document.querySelectorAll('.qtd-quinzenas')
+    .forEach(el=>{ el.textContent=QD.length; });
   if(S.medicaoAuto===false){
     box.innerHTML=`<div class="al alw" style="margin-bottom:12px"><span class="alic">✍️</span><div>
       <div class="alt">Medições no modo manual</div>
@@ -3824,7 +3826,7 @@ async function desfazerReprogramacao(){
 function renderAvisoReprog(){
   const box=document.getElementById('cron-reprog-aviso');
   const sub=document.getElementById('cron-sub');
-  if(sub) sub.textContent=`15 quinzenas · ${OBRA_INICIO_STR} → ${OBRA_FIM_STR}`;
+  if(sub) sub.textContent=`${QD.length} quinzenas · ${OBRA_INICIO_STR} → ${OBRA_FIM_STR}`;
   if(!box) return;
   if(!reprogAtiva()){ box.innerHTML=''; return; }
   const extra=OBRA_DURACAO_DIAS-OBRA_DURACAO_BASE;
